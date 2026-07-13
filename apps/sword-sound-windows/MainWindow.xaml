@@ -1,0 +1,122 @@
+<Window x:Class="SwordSoundWindows.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Sword Sound Debugger" Width="1120" Height="760"
+        Background="#101318" Foreground="#E8EDF2">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Padding" Value="12,7"/>
+      <Setter Property="Margin" Value="0,0,8,0"/>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Padding" Value="6"/>
+      <Setter Property="Margin" Value="0,0,8,0"/>
+    </Style>
+    <Style TargetType="TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style TargetType="GroupBox">
+      <Setter Property="Margin" Value="0,0,0,12"/>
+      <Setter Property="Padding" Value="12"/>
+      <Setter Property="BorderBrush" Value="#303844"/>
+      <Setter Property="Foreground" Value="#E8EDF2"/>
+    </Style>
+  </Window.Resources>
+
+  <Grid Margin="16">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="320"/>
+      <ColumnDefinition Width="16"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <StackPanel Grid.Column="0">
+      <TextBlock Text="Sword Sound Debugger" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,14"/>
+
+      <GroupBox Header="Connection">
+        <StackPanel>
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="UDP port" Width="72"/>
+            <TextBox x:Name="PortBox" Text="4210" Width="90"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal">
+            <Button x:Name="StartButton" Content="Start" Click="StartButton_Click"/>
+            <Button x:Name="StopButton" Content="Stop" Click="StopButton_Click" IsEnabled="False"/>
+          </StackPanel>
+          <TextBlock x:Name="StatusText" Text="Stopped" Margin="0,10,0,0" Foreground="#9AA7B3"/>
+          <TextBlock x:Name="SourceText" Text="Source: -" Margin="0,4,0,0" Foreground="#9AA7B3"/>
+        </StackPanel>
+      </GroupBox>
+
+      <GroupBox Header="Audio">
+        <StackPanel>
+          <TextBlock Text="WAV file" Margin="0,0,0,6"/>
+          <TextBox x:Name="SoundPathBox" IsReadOnly="True" Text="Fallback beep" Margin="0,0,0,8"/>
+          <StackPanel Orientation="Horizontal">
+            <Button Content="Choose WAV" Click="ChooseSound_Click"/>
+            <Button Content="Test" Click="TestSound_Click"/>
+          </StackPanel>
+          <CheckBox x:Name="PlaySwingBox" Content="Play on swing" IsChecked="True" Margin="0,12,0,0"/>
+        </StackPanel>
+      </GroupBox>
+
+      <GroupBox Header="Trigger Thresholds">
+        <StackPanel>
+          <TextBlock x:Name="SwingThresholdLabel" Text="Swing gyro: 230 dps"/>
+          <Slider x:Name="SwingThresholdSlider" Minimum="50" Maximum="800" Value="230" ValueChanged="ThresholdSlider_ValueChanged"/>
+          <TextBlock x:Name="CooldownLabel" Text="Cooldown: 320 ms"/>
+          <Slider x:Name="CooldownSlider" Minimum="80" Maximum="1000" Value="320" TickFrequency="20" ValueChanged="ThresholdSlider_ValueChanged"/>
+          <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+            <Button Content="Send to AtomS3R" Click="SendConfig_Click"/>
+            <CheckBox x:Name="AutoSendConfigBox" Content="Auto" IsChecked="True" VerticalAlignment="Center"/>
+          </StackPanel>
+          <TextBlock x:Name="ConfigStatusText" Text="Waiting for device source" TextWrapping="Wrap" Foreground="#9AA7B3" Margin="0,8,0,0"/>
+        </StackPanel>
+      </GroupBox>
+
+      <GroupBox Header="Stats">
+        <UniformGrid Columns="2" Rows="5">
+          <TextBlock Text="Packets"/>
+          <TextBlock x:Name="PacketsText" Text="0"/>
+          <TextBlock Text="Lost seq"/>
+          <TextBlock x:Name="LostText" Text="0"/>
+          <TextBlock Text="Rate"/>
+          <TextBlock x:Name="RateText" Text="0 /s"/>
+          <TextBlock Text="Last event"/>
+          <TextBlock x:Name="LastEventText" Text="-"/>
+          <TextBlock Text="Device ms"/>
+          <TextBlock x:Name="DeviceMsText" Text="-"/>
+        </UniformGrid>
+      </GroupBox>
+    </StackPanel>
+
+    <Grid Grid.Column="2">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="2*"/>
+        <RowDefinition Height="12"/>
+        <RowDefinition Height="*"/>
+      </Grid.RowDefinitions>
+
+      <GroupBox Header="Realtime Motion View">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="36"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
+          <StackPanel Orientation="Horizontal">
+            <Border x:Name="SwingIndicator" Width="120" Height="26" Background="#25303A" CornerRadius="4" Margin="0,0,8,0">
+              <TextBlock Text="SWING" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock x:Name="LiveValuesText" Text="gyro 0 | accel 0 | jerk 0" Foreground="#C7D0DA"/>
+          </StackPanel>
+          <Canvas x:Name="GraphCanvas" Grid.Row="1" Background="#151A21" ClipToBounds="True"/>
+        </Grid>
+      </GroupBox>
+
+      <GroupBox Grid.Row="2" Header="Packet Log">
+        <ListBox x:Name="LogList" Background="#151A21" Foreground="#DDE6EF" BorderBrush="#303844"
+                 FontFamily="Consolas" FontSize="12"/>
+      </GroupBox>
+    </Grid>
+  </Grid>
+</Window>
